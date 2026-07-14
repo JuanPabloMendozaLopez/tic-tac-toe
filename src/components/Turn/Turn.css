@@ -1,0 +1,71 @@
+.turn {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+.turn .square {
+  flex: 1;
+  height: 60px;
+  width: auto;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 1.5rem;
+  font-weight: 700;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.square.is-selected {
+  color: white;
+  animation: selectedTurn 0.3s ease;
+  box-shadow:
+    0 8px 20px rgba(79, 70, 229, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+@keyframes selectedTurn {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.turn .square:first-child.is-selected {
+  background: linear-gradient(
+    135deg,
+    #3b82f6,
+    #60a5fa
+  );
+}
+
+.turn .square:last-child.is-selected {
+  background: linear-gradient(
+    135deg,
+    #ec4899,
+    #f472b6
+  );
+}
+
+.turn .square {
+  width: 70px;
+  height: 70px;
+  pointer-events: none;
+  border-color: transparent;
+}
